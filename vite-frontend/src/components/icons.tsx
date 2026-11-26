@@ -3,21 +3,25 @@ import * as React from "react";
 import { IconSvgProps } from "@/types";
 
 /** 品牌 Logo:渐变色 M 图标(/logo.png)。
- *  透明底 PNG,深浅皮肤下都能用;调用方照旧传 size/height 控制尺寸。 */
+ *  透明底 PNG,深浅皮肤下都能用;调用方照旧传 size/height 控制尺寸。
+ *  只消费 size/height/className,其余 SVG 属性忽略(img 不需要)。 */
 export const Logo: React.FC<IconSvgProps> = ({
   size = 36,
   height,
-  ...props
-}) => (
-  <img
-    alt="MJJ"
-    height={size || height}
-    src="/logo.png"
-    style={{ borderRadius: (size || height || 36) * 0.2, objectFit: "cover", display: "block" }}
-    width={size || height}
-    {...props}
-  />
-);
+  className,
+}) => {
+  const dim = Number(size || height || 36);
+  return (
+    <img
+      alt="MJJ"
+      className={className}
+      height={dim}
+      src="/logo.png"
+      style={{ borderRadius: dim * 0.2, display: "block", objectFit: "cover" }}
+      width={dim}
+    />
+  );
+};
 
 export const MoonFilledIcon = ({
   size = 24,
